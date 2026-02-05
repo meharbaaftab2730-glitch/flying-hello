@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Flying Hello</title>
+<style>
+body{
+  background:black;
+  margin:0;
+  overflow:hidden;
+}
+.hello{
+  position:absolute;
+  color:red;
+  font-size:26px;
+  animation:fly 4s linear infinite;
+}
+@keyframes fly{
+  from{ top:100%; opacity:1; }
+  to{ top:-10%; opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<script>
+setInterval(function(){
+  var h = document.createElement("div");
+  h.className = "hello";
+  h.innerText = "HELLO 👋";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.fontSize = (20 + Math.random()*30) + "px";
+  document.body.appendChild(h);
+  setTimeout(function(){ h.remove(); },4000);
+},150);
+</script>
+
+</body>
+</html>
